@@ -16,4 +16,4 @@ Herramienta de investigación: no autoriza ninguna estimulación.
 * `pas-calc.js`: modelo y lectura de archivos (usa `../calc.js` para el retardo entre áreas).
 * `pas-app.js`, `pas-about.js`, `pas-tour.js`, `index.html`, `pas.css`: interfaz (español e inglés).
 * `tests.html`: pruebas; se abre en el navegador. Repítalas al cambiar `../calc.js`.
-* `sw.js`: al publicar cambios, suba el número de `CACHE`.
+* `sw.js`: al publicar cambios, suba `V` aquí y todos los `?v=` de `index.html` (el mismo número).
