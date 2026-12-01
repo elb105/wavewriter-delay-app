@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="PAS WW">
-<link rel="stylesheet" href="pas.css">
+<link rel="stylesheet" href="pas.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -90,10 +90,32 @@
 </section>
 </main>
 <footer class="wrap foot"><img class="foot-logo" src="../icons/logo-b105.png" width="250" height="256" alt=""><span data-en="B105 Laboratory · REWIRE / CONECTOMA · research support tool. It does not authorise any stimulation: check with an oscilloscope and with the clinical team.">Laboratorio B105 · REWIRE / CONECTOMA · herramienta de apoyo a la investigación. No autoriza ninguna estimulación: compruebe con osciloscopio y con el equipo clínico.</span></footer>
-<script src="../calc.js"></script>
-<script src="pas-calc.js"></script>
-<script src="pas-about.js"></script>
-<script src="pas-app.js"></script>
-<script src="pas-tour.js"></script>
+<script src="../calc.js?v=4"></script>
+<script src="pas-calc.js?v=4"></script>
+<script src="pas-about.js?v=4"></script>
+<script src="pas-app.js?v=4"></script>
+<script src="pas-tour.js?v=4"></script>
+<script>
+// Si el código no ha arrancado (archivos de versiones distintas en la caché), limpia la caché y recarga una vez.
+// No toca los datos guardados ni el registro.
+(function () {
+  if (window.PASReady) { try { sessionStorage.removeItem('ww-pas-retry'); } catch (e) { /* */ } return; }
+  var urls = ['./', 'pas.css?v=4', '../calc.js?v=4', 'pas-calc.js?v=4', 'pas-about.js?v=4', 'pas-app.js?v=4', 'pas-tour.js?v=4'], tried = true;
+  function clean() {
+    return Promise.resolve(window.caches ? caches.keys().then(function (ks) {
+      return Promise.all(ks.filter(function (k) { return k.indexOf('ww-pas-') === 0; }).map(function (k) { return caches.delete(k); }));
+    }) : 0).then(function () { return Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }); })); }).then(function () { location.reload(); });
+  }
+  try { tried = sessionStorage.getItem('ww-pas-retry') === '1'; sessionStorage.setItem('ww-pas-retry', '1'); } catch (e) { /* */ }
+  function banner() {
+    var d = document.createElement('div'); d.className = 'verdict no'; d.style.margin = '16px';
+    d.innerHTML = '<b>La aplicación no se ha cargado bien · The app did not load properly</b><p></p>';
+    var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Volver a cargar · Reload';
+    b.onclick = function () { clean().catch(function () { location.reload(); }); };
+    d.appendChild(b); document.body.insertBefore(d, document.body.firstChild);
+  }
+  if (tried || navigator.onLine === false) banner(); else clean().catch(banner);
+})();
+</script>
 </body>
 </html>

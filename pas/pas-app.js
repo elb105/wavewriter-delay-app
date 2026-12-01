@@ -145,6 +145,8 @@
   function renderChoice() {
     var e = ends(st.kind), k = kinds();
     $('muscle').innerHTML = opts(muscles(), function (m) { return m === MANUAL ? L('Pareja a mano', 'Typed pair') : m; }); $('muscle').value = st.muscle;
+    if (!muscles().length) $('muscle').innerHTML = '<option>' + L('Sin datos: cargue archivos', 'No data: load files') + '</option>';
+    $('muscle').disabled = !muscles().length;
     $('kind').innerHTML = opts(k, function (x) { return { CS: L('Corteza → cervical', 'Cortex → cervical'), CC: L('Corteza → corteza', 'Cortex → cortex'), SS: L('Cervical → cervical', 'Cervical → cervical') }[x]; }); $('kind').value = st.kind; $('kindWrap').hidden = k.length < 2;
     var ct = function (id) { return id + ' (' + L('contacto', 'contact') + ' ' + device(id) + ')'; };
     $('src').innerHTML = opts(seq(e[0]), ct); $('dst').innerHTML = opts(seq(e[1]), ct); $('src').value = st.src; $('dst').value = st.dst;
@@ -263,4 +265,5 @@
   }
   window.PASTemplate = template; window.PASExample = exampleText;
   applyLang();
+  window.PASReady = true;
 })();
