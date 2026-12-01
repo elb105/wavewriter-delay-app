@@ -21,6 +21,7 @@ Herramienta de investigación: no autoriza ninguna estimulación.
 
 * `pas-calc.js`: modelo (usa `../calc.js` para el retardo entre áreas).
 * `pas-app.js`, `pas-about.js`, `index.html`, `pas.css`: interfaz (español e inglés).
+* `pas-tour.js`: tutorial guiado de la primera visita (botón **?**).
 * `tests.html`: pruebas del modelo; se abre en el navegador.
 * `sw.js`: al publicar cambios, suba el número de `CACHE`.
 

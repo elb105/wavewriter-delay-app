@@ -1,6 +1,6 @@
 // Service worker de la calculadora PAS. Solo gestiona su propia caché (prefijo ww-pas-).
-var CACHE = 'ww-pas-v1';
-var FILES = ['./', 'index.html', 'pas.css', 'pas-calc.js', 'pas-about.js', 'pas-app.js', 'manifest.webmanifest', '../calc.js',
+var CACHE = 'ww-pas-v2';
+var FILES = ['./', 'index.html', 'pas.css', 'pas-calc.js', 'pas-about.js', 'pas-app.js', 'pas-tour.js', 'manifest.webmanifest', '../calc.js',
   'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', '../icons/logo-b105.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

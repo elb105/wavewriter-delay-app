@@ -34,7 +34,8 @@
   }
   var st = Object.assign(blank(), load(KEY, {}));
   SITES.forEach(function (k) { st[k] = Object.assign(blankSite(k), st[k]); });
-  function save() { store(KEY, st); }
+  var demo = null; // datos apartados mientras el tutorial muestra el ejemplo
+  function save() { if (!demo) store(KEY, st); }
   function num(v) { v = String(v == null ? '' : v).trim().replace(',', '.'); return v === '' ? NaN : Number(v); }
   var GLOBAL = ['muscle', 'goal', 'freq', 'minutes', 'dPref', 'dMin', 'dMax', 'source', 'via', 'syn', 'root', 'directDt', 'directSd', 'directN', 'hop', 'tau', 'contam', 'map', 'wrap', 'pairId', 'notes'];
 
@@ -377,11 +378,18 @@
   // ---------- Botones generales ----------
   $('exBtn').addEventListener('click', function () {
     if (!st.example && (st.cortex.thr || st.cerv.thr) && !confirm(L('Se sustituirán los datos de la pareja actual. ¿Continuar?', 'The current pair data will be replaced. Continue?'))) return;
+    loadExample();
+    fill(); buildTables(); update();
+  });
+  function loadExample() {
     var t = st.table, pr = st.pairs; st = blank(); st.table = t; st.pairs = pr; st.example = true; st.via = 'dorsal';
     Object.assign(st.cortex, { neg: 5, pos: 6, thr: '8', contr: '10' }); Object.assign(st.cerv, { neg: 9, pos: 10, thr: '4', contr: '5' });
     Object.assign(st.cortex.points[0], { lat: '20', sd: '0.5' }); Object.assign(st.cerv.points[0], { lat: '12', sd: '0.3' });
-    fill(); buildTables(); update();
-  });
+  }
+  window.PASDemo = {
+    on: function () { if (demo || (current.r.ok && current.r.best && !current.r.ampErrors)) return; demo = JSON.stringify(st); loadExample(); fill(); buildTables(); update(); },
+    off: function () { if (!demo) return; st = JSON.parse(demo); demo = null; fill(); buildTables(); update(); }
+  };
   $('clearBtn').addEventListener('click', function () { if (!confirm(L('¿Vaciar los datos de la pareja? La tabla de contactos y el registro no se borran.', 'Clear the pair data? The contact table and the log are kept.'))) return; var t = st.table, pr = st.pairs; st = blank(); st.table = t; st.pairs = pr; fill(); buildTables(); update(); });
   GLOBAL.forEach(function (id) {
     $(id).addEventListener('input', function () {
