@@ -8,6 +8,18 @@
 
 Escanee el código QR con la cámara del móvil para abrir la aplicación.
 
+## Calculadora PAS (corteza + médula cervical)
+
+### 👉 [Abrir la calculadora PAS: https://elb105.github.io/wavewriter-delay-app/pas/](https://elb105.github.io/wavewriter-delay-app/pas/)
+
+<img src="pas/qr-pas.png" alt="Código QR de la calculadora PAS" width="160">
+
+Es una segunda aplicación, independiente, en la carpeta [pas/](pas/README.md): a
+partir de los umbrales y las latencias medidas calcula el intervalo entre el
+pulso cortical y el cervical y la programación de las áreas.
+
+## App de retardos
+
 Aplicación web instalable (PWA) que indica cómo programar las áreas A–D del
 WaveWriter Alpha para conseguir un retardo entre el primer y el último estímulo.
 Funciona en Windows, macOS, iOS y Android, y sin conexión una vez instalada. La
