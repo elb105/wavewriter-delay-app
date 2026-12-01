@@ -8,6 +8,16 @@
 
 Scan the QR code with your phone camera to open the app.
 
+## PAS calculator (cortex + cervical cord)
+
+### 👉 [Open the PAS calculator: https://elb105.github.io/wavewriter-delay-app/pas/](https://elb105.github.io/wavewriter-delay-app/pas/)
+
+A second, independent application in [pas/](pas/README.md): from measured
+thresholds and latencies it computes the interval between the cortical and the
+cervical pulse and the area programming.
+
+## Delay app
+
 Installable web app (PWA) that shows how to program areas A–D of the Boston
 Scientific WaveWriter Alpha to obtain a given delay between the first and the
 last stimulus. It works on Windows, macOS, iOS and Android, and offline once

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora PAS WaveWriter</title>
+<meta name="description" content="Calculadora de estimulación pareada (PAS) corteza + médula cervical con el WaveWriter Alpha.">
+<meta name="theme-color" content="#262626">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="PAS WW">
+<link rel="stylesheet" href="pas.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <img class="logo" src="../icons/logo-b105.png" width="250" height="256" alt="Laboratorio B105">
+  <div class="title">
+    <h1 data-en="PAS calculator · WaveWriter Alpha">Calculadora PAS · WaveWriter Alpha</h1>
+    <p class="sub" data-en="Paired cortex + cervical cord stimulation: from measured latencies to area programming">Estimulación pareada corteza + médula cervical: de las latencias medidas a la programación de las áreas</p>
+  </div>
+  <div class="top-actions">
+    <a class="other" href="../" data-en="Delay app →">App de retardos →</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+    <button id="installBtn" class="btn ghost" hidden data-en="Install">Instalar</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section class="card">
+  <div class="row-between"><h2 data-en="1. Pair and goal">1. Pareja y objetivo</h2>
+    <div><button class="btn ghost small" id="exBtn" data-en="Load example">Cargar ejemplo</button> <button class="btn ghost small" id="clearBtn" data-en="Clear">Vaciar</button></div></div>
+  <div id="exNote" class="example" hidden data-en="Example data, made up. Do not use for programming.">Datos de ejemplo inventados. No los use para programar.</div>
+  <div class="grid">
+    <label><span data-en="Muscle (latencies of both sites)">Músculo (latencias de los dos sitios)</span><select id="muscle"></select></label>
+    <label><span data-en="Goal">Objetivo</span><select id="goal">
+      <option value="pot" data-en="Potentiate (cortex arrives first)">Potenciar (la corteza llega antes)</option>
+      <option value="conv" data-en="Converge (arrive together)">Converger (llegan a la vez)</option>
+      <option value="dep" data-en="Depress (cortex arrives later)">Deprimir (la corteza llega después)</option></select></label>
+    <label><span data-en="Frequency">Frecuencia</span> <span class="u">Hz</span><select id="freq"></select></label>
+    <label><span data-en="Duration">Duración</span> <span class="u">min</span><input id="minutes" type="number" inputmode="decimal" min="0" step="1"></label>
+  </div>
+  <div class="grid">
+    <label><span data-en="D* sought">D* buscado</span> <span class="u">ms</span><input id="dPref" type="number" inputmode="decimal" step="0.1"></label>
+    <label><span data-en="D* minimum accepted">D* mínimo aceptado</span> <span class="u">ms</span><input id="dMin" type="number" inputmode="decimal" step="0.1"></label>
+    <label><span data-en="D* maximum accepted">D* máximo aceptado</span> <span class="u">ms</span><input id="dMax" type="number" inputmode="decimal" step="0.1"></label>
+  </div>
+  <p class="hint" data-en="D* = how much earlier the cortical volley reaches the motoneuron than the cervical one (negative = later). The default values are provisional: the team has to set them.">D* = cuánto antes llega a la motoneurona la descarga cortical que la cervical (negativo = después). Los valores iniciales son provisionales: los tiene que fijar el equipo.</p>
+  <p class="hint" id="goalHint"></p>
+</section>
+
+<section class="card">
+  <h2 data-en="2. Stimulation sites">2. Sitios de estimulación</h2>
+  <div class="sites" id="sites"></div>
+  <details><summary data-en="How central conduction (ΔT) is obtained">Cómo se obtiene la conducción central (ΔT)</summary>
+    <div class="grid">
+      <label><span data-en="Source of ΔT">Origen de ΔT</span><select id="source">
+        <option value="mep" data-en="Difference of muscle latencies">Diferencia de latencias al músculo</option>
+        <option value="direct" data-en="Value entered directly">Valor introducido directamente</option></select></label>
+      <label class="onlyMep"><span data-en="What the cervical pulse activates">Qué activa el pulso cervical</span><select id="via">
+        <option value="unknown" data-en="Not known yet">Todavía no se sabe</option>
+        <option value="dorsal" data-en="Dorsal root (afferents, reflex response)">Raíz dorsal (aferentes, respuesta refleja)</option>
+        <option value="ventral" data-en="Ventral root (direct motor response)">Raíz ventral (respuesta motora directa)</option></select></label>
+      <label class="onlyMep"><span data-en="Synaptic delay (ventral only)">Retardo sináptico (solo ventral)</span> <span class="u">ms</span><input id="syn" type="number" step="0.1"></label>
+      <label class="onlyMep"><span data-en="Root–motoneuron time (ventral only)">Tiempo raíz–motoneurona (solo ventral)</span> <span class="u">ms</span><input id="root" type="number" step="0.1"></label>
+      <label class="onlyDir">ΔT <span class="u">ms</span><input id="directDt" type="number" step="0.1"></label>
+      <label class="onlyDir"><span data-en="Jitter (SD)">Jitter (DE)</span> <span class="u">ms</span><input id="directSd" type="number" step="0.1"></label>
+      <label class="onlyDir"><span data-en="Number of sweeps">Número de barridos</span><input id="directN" type="number" step="1"></label>
+    </div>
+    <p class="hint" data-en="To tell them apart: two equal cervical pulses about 50 ms apart. If the second response nearly disappears, it is reflex (dorsal); if it stays the same, it is direct (ventral).">Para distinguirlas: dos pulsos cervicales iguales separados unos 50 ms. Si la segunda respuesta casi desaparece es refleja (dorsal); si se mantiene, es directa (ventral).</p>
+  </details>
+  <details><summary data-en="Advanced settings">Ajustes avanzados</summary>
+    <div class="grid">
+      <label><span data-en="Fixed time between areas">Tiempo fijo entre áreas</span> <span class="u">µs</span><input id="hop" type="number" step="10"></label>
+      <label><span data-en="STDP window τ">Ventana STDP τ</span> <span class="u">ms</span><input id="tau" type="number" step="1"></label>
+      <label><span data-en="Reverse-pair limit">Límite del par inverso</span> <span class="u">%</span><input id="contam" type="number" step="1"></label>
+      <label><span data-en="Contacts in the stimulator">Contactos en el estimulador</span><select id="map">
+        <option value="cv" data-en="Cervical 1–16, cortex 17–32">Cervical 1–16, corteza 17–32</option>
+        <option value="cx" data-en="Cortex 1–16, cervical 17–32">Corteza 1–16, cervical 17–32</option></select></label>
+      <label><span data-en="Pair with the next cycle (not bench-tested)">Emparejar con el ciclo siguiente (sin medir en banco)</span><select id="wrap">
+        <option value="" data-en="No">No</option><option value="1" data-en="Yes, if needed">Sí, si hace falta</option></select></label>
+    </div>
+    <p class="hint" data-en="The contact numbering is an assumption: check it against the real connection.">La numeración de contactos es un supuesto: compruébela con la conexión real.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2 data-en="3. Result">3. Resultado</h2>
+  <div id="verdict"></div>
+  <div id="tiles" class="steps"></div>
+  <figure class="timeline"><div id="timeline"></div></figure>
+  <div id="areas" class="areas" style="margin-top:14px"></div>
+  <div id="msgs" class="msgs"></div>
+  <div id="alts"></div>
+  <div class="grid" style="margin-top:14px">
+    <label><span data-en="Identifier (no personal data)">Identificador (sin datos personales)</span><input id="pairId" type="text"></label>
+    <label><span data-en="Notes">Notas</span><input id="notes" type="text"></label>
+  </div>
+  <div class="actions"><button class="btn" id="saveBtn" data-en="Save to log">Guardar en el registro</button><button class="btn ghost" id="copyBtn" data-en="Copy summary">Copiar resumen</button></div>
+</section>
+
+<section class="card">
+  <h2 data-en="4. 16 × 16 matrix for the muscle">4. Matriz 16 × 16 del músculo</h2>
+  <p class="hint lead" data-en="Enter what was measured at each contact for the selected muscle. Each cell shows the D* that can be programmed with the goal, pulse widths and % above. Latencies must be measured at the working amplitude. Click a cell to load the pair.">Introduzca lo medido en cada contacto para el músculo elegido. Cada celda muestra el D* que se puede programar con el objetivo, los anchos y los % de arriba. Las latencias deben estar medidas a la amplitud de trabajo. Pulse una celda para cargar la pareja.</p>
+  <p class="legend"><span data-en="Green: programmable · Amber: programmable with warnings · Red: not possible · Grey: no data">Verde: programable · Ámbar: programable con avisos · Rojo: no posible · Gris: sin datos</span></p>
+  <div class="tablewrap" id="matrix"></div>
+  <details id="ctDetails"><summary data-en="Contact data">Datos de los contactos</summary>
+    <div class="actions"><button class="btn ghost small" id="ctCsv" data-en="Export CSV / template">Exportar CSV / plantilla</button>
+      <label class="btn ghost small file"><span data-en="Import CSV">Importar CSV</span><input id="ctImport" type="file" accept=".csv,text/csv,text/plain"></label></div>
+    <div class="twocol" id="ctables"></div>
+  </details>
+</section>
+
+<section class="card">
+  <h2 data-en="5. Log">5. Registro</h2>
+  <div class="actions"><button class="btn ghost" id="csvBtn" data-en="Export CSV">Exportar CSV</button><button class="btn ghost" id="jsonBtn" data-en="Backup">Copia de seguridad</button>
+    <label class="btn ghost file"><span data-en="Restore backup">Restaurar copia</span><input id="importFile" type="file" accept="application/json,.json"></label></div>
+  <p class="hint" data-en="Stored only in this device.">Se guarda solo en este dispositivo.</p>
+  <div class="tablewrap" id="log"></div>
+</section>
+
+<section class="card about" id="about"></section>
+</main>
+<footer class="wrap foot"><img class="foot-logo" src="../icons/logo-b105.png" width="250" height="256" alt=""><span data-en="B105 Laboratory · REWIRE / CONECTOMA · research support tool. It does not authorise any stimulation: check every configuration with an oscilloscope and have the clinical team approve it.">Laboratorio B105 · REWIRE / CONECTOMA · herramienta de apoyo a la investigación. No autoriza ninguna estimulación: compruebe cada configuración con osciloscopio y con el equipo clínico.</span></footer>
+<script src="../calc.js"></script>
+<script src="pas-calc.js"></script>
+<script src="pas-about.js"></script>
+<script src="pas-app.js"></script>
+</body>
+</html>
