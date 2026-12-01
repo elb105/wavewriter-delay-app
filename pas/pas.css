@@ -220,3 +220,10 @@ tr.chosen td { background: var(--accent-soft); }
 .siteout .kv { gap: 12px; }
 .siteout .kv b { text-align: right; }
 .ctable input { width: 66px; }
+
+.goals { display: flex; flex-wrap: wrap; gap: 8px; }
+.goals button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+.goals button[aria-pressed="true"] { background: var(--btn); color: var(--accent-ink); border-color: var(--btn); }
+.mx button.sel { outline: 3px solid var(--text); outline-offset: -1px; }
+pre.formula { overflow-x: auto; }
+#status { margin-bottom: 4px; }
